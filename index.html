@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Mi Progreso</title>
+    <style>
+        :root {
+            --bg: #0f0f11;
+            --card: #1c1c1e;
+            --accent: #0a84ff;
+            --text: #ffffff;
+            --text-sec: #8e8e93;
+            --green: #30d158;
+            --red: #ff453a;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg); color: var(--text); padding: 20px; padding-top: 50px; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .header h1 { font-size: 24px; font-weight: 700; }
+        .header p { color: var(--text-sec); font-size: 14px; margin-top: 5px; }
+        
+        .card { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .card h2 { font-size: 18px; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stat-item { background: #2c2c2e; padding: 15px; border-radius: 12px; text-align: center; }
+        .stat-value { font-size: 22px; font-weight: bold; color: var(--accent); }
+        .stat-label { font-size: 12px; color: var(--text-sec); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px;}
+        
+        .macro-row { margin-bottom: 15px; }
+        .macro-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+        .progress-bar { background: #333; height: 8px; border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 4px; }
+        .fill-p { background: var(--red); width: 100%; } /* Proteína */
+        .fill-c { background: var(--accent); width: 100%; } /* Carbos */
+        .fill-f { background: #ffd60a; width: 100%; } /* Grasas */
+        
+        .workout-list { list-style: none; }
+        .workout-list li { padding: 12px 0; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
+        .workout-list li:last-child { border-bottom: none; }
+        .exercise-name { font-weight: 500; font-size: 15px; }
+        .exercise-detail { color: var(--text-sec); font-size: 13px; }
+        
+        .verdict { background: rgba(10, 132, 255, 0.1); border-left: 4px solid var(--accent); padding: 15px; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+        .warning { background: rgba(255, 69, 58, 0.1); border-left: 4px solid var(--red); padding: 15px; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Panel de Control</h1>
+        <p>Atleta: 19 años | 1.93m | 95kg</p>
+    </div>
+
+    <div class="card">
+        <h2>Objetivo Físico</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">16%</div>
+                <div class="stat-label">Grasa Est.</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">3.300</div>
+                <div class="stat-label">Kcal Objetivo</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Macros del Día</h2>
+        
+        <div class="macro-row">
+            <div class="macro-label"><span>Proteína</span> <span>190g</span></div>
+            <div class="progress-bar"><div class="progress-fill fill-p"></div></div>
+        </div>
+        
+        <div class="macro-row">
+            <div class="macro-label"><span>Carbohidratos</span> <span>450g</span></div>
+            <div class="progress-bar"><div class="progress-fill fill-c"></div></div>
+        </div>
+        
+        <div class="macro-row">
+            <div class="macro-label"><span>Grasas</span> <span>95g</span></div>
+            <div class="progress-bar"><div class="progress-fill fill-f"></div></div>
+        </div>
+        
+        <div class="macro-label" style="margin-top:20px; color:var(--green); font-size:12px;">
+            <span>Omega-3 y Creatina (5g) ✔️</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Lunes: Pecho y Torso</h2>
+        <ul class="workout-list">
+            <li>
+                <div>
+                    <div class="exercise-name">Remo Alto Unilateral</div>
+                    <div class="exercise-detail">2 series x 12 reps</div>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <div class="exercise-name">Press Banca Inclinado (Mancuerna)</div>
+                    <div class="exercise-detail">2 series x 10 reps</div>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <div class="exercise-name">Remo Sentado Agarre Cerrado</div>
+                    <div class="exercise-detail">2 series x 10 reps</div>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <div class="exercise-name">Press Pecho Declinado (Máquina)</div>
+                    <div class="exercise-detail">2 series x 8 reps</div>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <div class="exercise-name">Remo Sentado Agarre Abierto</div>
+                    <div class="exercise-detail">2 series x 10 reps</div>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <div class="exercise-name">Press Pecho (Máquina)</div>
+                    <div class="exercise-detail">2 series x 5 reps</div>
+                </div>
+            </li>
+            <li>
+                <div>
+                    <div class="exercise-name">Encogimientos Hombros (Mancuerna)</div>
+                    <div class="exercise-detail">3 series x 10-12 reps</div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Valoración del Coach</h2>
+        <div class="warning">
+            <strong>Aviso Cuello:</strong> En los encogimientos, baja el peso. No subas los hombros hacia las orejas. Si duele, para.
+        </div>
+        <div class="verdict">
+            <strong>Directo al grano:</strong> Tienes 7 ejercicios hoy. Ve con foco a los Press y Remos. A las 23:30 a la cama para rendir mañana.
+        </div>
+    </div>
+
+</body>
+</html>
