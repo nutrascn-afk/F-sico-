@@ -5,150 +5,309 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Mi Progreso</title>
+    <title>Nutra</title>
     <style>
         :root {
-            --bg: #0f0f11;
+            --bg: #000000;
             --card: #1c1c1e;
-            --accent: #0a84ff;
+            --card-sec: #2c2c2e;
             --text: #ffffff;
             --text-sec: #8e8e93;
-            --green: #30d158;
-            --red: #ff453a;
+            --green: #a3e635; /* Verde neón de la imagen */
+            --blue: #3b82f6;
+            --orange: #f59e0b;
+            --nav-bg: rgba(28, 28, 30, 0.6);
         }
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-        body { background-color: var(--bg); color: var(--text); padding: 20px; padding-top: 50px; }
-        .header { text-align: center; margin-bottom: 20px; }
-        .header h1 { font-size: 24px; font-weight: 700; }
-        .header p { color: var(--text-sec); font-size: 14px; margin-top: 5px; }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 120px; overflow-x: hidden; }
+        ::-webkit-scrollbar { display: none; }
         
-        .card { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-        .card h2 { font-size: 18px; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        /* Header */
+        .header { padding: 60px 20px 20px 20px; }
+        .brand { font-size: 14px; font-weight: 700; color: var(--text-sec); letter-spacing: 1px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;}
+        .brand-badge { background: rgba(163, 230, 53, 0.15); color: var(--green); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;}
+        .header h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 5px;}
+        .header p { color: var(--text-sec); font-size: 14px; font-weight: 500; }
         
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .stat-item { background: #2c2c2e; padding: 15px; border-radius: 12px; text-align: center; }
-        .stat-value { font-size: 22px; font-weight: bold; color: var(--accent); }
-        .stat-label { font-size: 12px; color: var(--text-sec); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px;}
+        .container { padding: 0 20px; }
         
-        .macro-row { margin-bottom: 15px; }
-        .macro-label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
-        .progress-bar { background: #333; height: 8px; border-radius: 4px; overflow: hidden; }
-        .progress-fill { height: 100%; border-radius: 4px; }
-        .fill-p { background: var(--red); width: 100%; } /* Proteína */
-        .fill-c { background: var(--accent); width: 100%; } /* Carbos */
-        .fill-f { background: #ffd60a; width: 100%; } /* Grasas */
+        /* Tarjetas Superiores (Calorías y Proteínas) */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .stat-card { background: var(--card); padding: 18px; border-radius: 20px; display: flex; flex-direction: column; justify-content: space-between;}
+        .stat-label { font-size: 13px; color: var(--text-sec); margin-bottom: 10px; font-weight: 500;}
+        .stat-value { font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 5px;}
+        .stat-value.green { color: var(--green); }
+        .stat-sub { font-size: 12px; color: var(--text-sec); margin-bottom: 10px;}
+        .mini-bar { background: var(--card-sec); height: 4px; border-radius: 2px; overflow: hidden; width: 100%;}
+        .mini-fill { background: var(--green); height: 100%; border-radius: 2px; width: 60%; } /* Ejemplo 60% */
         
-        .workout-list { list-style: none; }
-        .workout-list li { padding: 12px 0; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
-        .workout-list li:last-child { border-bottom: none; }
-        .exercise-name { font-weight: 500; font-size: 15px; }
-        .exercise-detail { color: var(--text-sec); font-size: 13px; }
+        /* Macros */
+        .section-title { font-size: 18px; font-weight: 600; margin-bottom: 15px; padding-left: 5px;}
+        .macro-list { background: var(--card); border-radius: 20px; padding: 20px; margin-bottom: 25px;}
+        .macro-item { margin-bottom: 18px; }
+        .macro-item:last-child { margin-bottom: 0; }
+        .macro-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+        .macro-header span:last-child { color: var(--text-sec); }
+        .bar-bg { background: var(--card-sec); height: 8px; border-radius: 4px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 4px; }
+        .fill-c { background: var(--blue); width: 60%; }
+        .fill-p { background: var(--green); width: 65%; }
+        .fill-f { background: var(--orange); width: 65%; }
+
+        /* Lista de Comidas */
+        .meal-list { background: var(--card); border-radius: 24px; overflow: hidden; margin-bottom: 20px;}
+        .meal-item { padding: 16px 20px; border-bottom: 1px solid var(--card-sec); display: flex; align-items: center; justify-content: space-between; }
+        .meal-item:last-child { border-bottom: none; }
+        .meal-info { display: flex; align-items: center; gap: 15px; }
+        .meal-img { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; background: var(--card-sec); }
+        .meal-text h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+        .meal-text p { font-size: 13px; color: var(--text-sec); }
+        .meal-kcal { font-size: 15px; font-weight: 600; color: var(--text); }
+
+        /* Botón Añadir */
+        .btn-add { background: var(--green); color: #000; width: 100%; padding: 16px; border-radius: 16px; border: none; font-size: 16px; font-weight: 700; display: flex; justify-content: center; align-items: center; margin-bottom: 30px; cursor: pointer; }
+
+        /* Micronutrientes */
+        .micro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px;}
+        .micro-card { background: var(--card); padding: 16px; border-radius: 16px; }
+        .micro-label { font-size: 13px; color: var(--text-sec); margin-bottom: 6px; }
+        .micro-value { font-size: 18px; font-weight: 600; color: var(--text); }
         
-        .verdict { background: rgba(10, 132, 255, 0.1); border-left: 4px solid var(--accent); padding: 15px; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 14px; line-height: 1.5; }
-        .warning { background: rgba(255, 69, 58, 0.1); border-left: 4px solid var(--red); padding: 15px; border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 14px; line-height: 1.5; }
+        /* BARRA DE NAVEGACIÓN LIQUID GLASS */
+        .tab-bar {
+            position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 400px;
+            background: var(--nav-bg); 
+            backdrop-filter: saturate(180%) blur(25px); -webkit-backdrop-filter: saturate(180%) blur(25px);
+            display: flex; justify-content: space-around; padding: 12px 10px;
+            border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1000;
+        }
+        .tab-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-sec); text-decoration: none; width: 25%; transition: color 0.2s; }
+        .tab-item svg { width: 22px; height: 22px; margin-bottom: 4px; fill: currentColor; }
+        .tab-item span { font-size: 10px; font-weight: 600; }
+        .tab-item.active { color: var(--green); }
+        
+        .view { display: none; animation: fadeIn 0.3s ease; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>Panel de Control</h1>
-        <p>Atleta: 19 años | 1.93m | 95kg</p>
-    </div>
-
-    <div class="card">
-        <h2>Objetivo Físico</h2>
-        <div class="stats-grid">
-            <div class="stat-item">
-                <div class="stat-value">16%</div>
-                <div class="stat-label">Grasa Est.</div>
+    <!-- VISTA 1: COMIDA (Principal) -->
+    <div id="view-comida" class="view active">
+        <div class="header">
+            <div class="brand">NUTRA <span class="brand-badge">Hoy</span></div>
+            <h1>Tu alimentación</h1>
+            <p>Lunes · Resumen diario</p>
+        </div>
+        
+        <div class="container">
+            <!-- Stats superiores -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Calorías consumidas</div>
+                    <div class="stat-value">1.650</div>
+                    <div class="stat-sub">de 3.300 kcal</div>
+                    <div class="mini-bar"><div class="mini-fill" style="width: 50%;"></div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Proteínas</div>
+                    <div class="stat-value green">105 g</div>
+                    <div class="stat-sub">de 190 g</div>
+                    <div class="mini-bar"><div class="mini-fill" style="width: 55%;"></div></div>
+                </div>
             </div>
-            <div class="stat-item">
-                <div class="stat-value">3.300</div>
-                <div class="stat-label">Kcal Objetivo</div>
+
+            <!-- Macros -->
+            <div class="section-title">Macronutrientes</div>
+            <div class="macro-list">
+                <div class="macro-item">
+                    <div class="macro-header"><span>Carbohidratos</span> <span>180 / 450 g</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-c"></div></div>
+                </div>
+                <div class="macro-item">
+                    <div class="macro-header"><span>Proteínas</span> <span>105 / 190 g</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-p"></div></div>
+                </div>
+                <div class="macro-item">
+                    <div class="macro-header"><span>Grasas</span> <span>55 / 95 g</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-f"></div></div>
+                </div>
+            </div>
+
+            <!-- Comidas de hoy -->
+            <div class="section-title">Comidas de hoy</div>
+            <div class="meal-list">
+                <div class="meal-item">
+                    <div class="meal-info">
+                        <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=150&q=80" alt="Desayuno" class="meal-img">
+                        <div class="meal-text">
+                            <h3>Desayuno</h3>
+                            <p>Avena, plátano y huevos</p>
+                        </div>
+                    </div>
+                    <div class="meal-kcal">750 kcal</div>
+                </div>
+                <div class="meal-item">
+                    <div class="meal-info">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=150&q=80" alt="Comida" class="meal-img">
+                        <div class="meal-text">
+                            <h3>Comida</h3>
+                            <p>Pollo, arroz y verduras</p>
+                        </div>
+                    </div>
+                    <div class="meal-kcal">900 kcal</div>
+                </div>
+                <div class="meal-item">
+                    <div class="meal-info">
+                        <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=150&q=80" alt="Merienda" class="meal-img">
+                        <div class="meal-text">
+                            <h3>Merienda (Uni)</h3>
+                            <p>Yogur, frutos secos y whey</p>
+                        </div>
+                    </div>
+                    <div class="meal-kcal">450 kcal</div>
+                </div>
+            </div>
+
+            <button class="btn-add">+ Añadir alimento</button>
+
+            <!-- Micronutrientes -->
+            <div class="section-title">Micronutrientes</div>
+            <div class="micro-grid">
+                <div class="micro-card">
+                    <div class="micro-label">Calcio</div>
+                    <div class="micro-value">1.200 mg</div>
+                </div>
+                <div class="micro-card">
+                    <div class="micro-label">Hierro</div>
+                    <div class="micro-value">15 mg</div>
+                </div>
+                <div class="micro-card">
+                    <div class="micro-label">Potasio</div>
+                    <div class="micro-value">3.500 mg</div>
+                </div>
+                <div class="micro-card">
+                    <div class="micro-label">Magnesio</div>
+                    <div class="micro-value">400 mg</div>
+                </div>
+                <div class="micro-card">
+                    <div class="micro-label">Omega-3 (Supl.)</div>
+                    <div class="micro-value" style="color:var(--green);">Cubierto</div>
+                </div>
+                <div class="micro-card">
+                    <div class="micro-label">Creatina (Supl.)</div>
+                    <div class="micro-value" style="color:var(--green);">5 g</div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="card">
-        <h2>Macros del Día</h2>
-        
-        <div class="macro-row">
-            <div class="macro-label"><span>Proteína</span> <span>190g</span></div>
-            <div class="progress-bar"><div class="progress-fill fill-p"></div></div>
+    <!-- VISTA 2: ENTRENAMIENTO -->
+    <div id="view-entreno" class="view">
+        <div class="header">
+            <div class="brand">ENTRENO</div>
+            <h1>Lunes: Pecho</h1>
+            <p>Día 1 de 5</p>
         </div>
-        
-        <div class="macro-row">
-            <div class="macro-label"><span>Carbohidratos</span> <span>450g</span></div>
-            <div class="progress-bar"><div class="progress-fill fill-c"></div></div>
-        </div>
-        
-        <div class="macro-row">
-            <div class="macro-label"><span>Grasas</span> <span>95g</span></div>
-            <div class="progress-bar"><div class="progress-fill fill-f"></div></div>
-        </div>
-        
-        <div class="macro-label" style="margin-top:20px; color:var(--green); font-size:12px;">
-            <span>Omega-3 y Creatina (5g) ✔️</span>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2>Lunes: Pecho y Torso</h2>
-        <ul class="workout-list">
-            <li>
-                <div>
-                    <div class="exercise-name">Remo Alto Unilateral</div>
-                    <div class="exercise-detail">2 series x 12 reps</div>
+        <div class="container">
+            <div class="meal-list">
+                <div class="meal-item">
+                    <div class="meal-text"><h3>Remo Alto Unilateral</h3><p>2 series x 12 reps</p></div>
                 </div>
-            </li>
-            <li>
-                <div>
-                    <div class="exercise-name">Press Banca Inclinado (Mancuerna)</div>
-                    <div class="exercise-detail">2 series x 10 reps</div>
+                <div class="meal-item">
+                    <div class="meal-text"><h3>Press Banca Inclinado</h3><p>2 series x 10 reps</p></div>
                 </div>
-            </li>
-            <li>
-                <div>
-                    <div class="exercise-name">Remo Sentado Agarre Cerrado</div>
-                    <div class="exercise-detail">2 series x 10 reps</div>
+                <div class="meal-item">
+                    <div class="meal-text"><h3>Remo Sentado Cerrado</h3><p>2 series x 10 reps</p></div>
                 </div>
-            </li>
-            <li>
-                <div>
-                    <div class="exercise-name">Press Pecho Declinado (Máquina)</div>
-                    <div class="exercise-detail">2 series x 8 reps</div>
+                <div class="meal-item">
+                    <div class="meal-text"><h3>Press Pecho Declinado</h3><p>2 series x 8 reps</p></div>
                 </div>
-            </li>
-            <li>
-                <div>
-                    <div class="exercise-name">Remo Sentado Agarre Abierto</div>
-                    <div class="exercise-detail">2 series x 10 reps</div>
+                <div class="meal-item">
+                    <div class="meal-text"><h3>Remo Sentado Abierto</h3><p>2 series x 10 reps</p></div>
                 </div>
-            </li>
-            <li>
-                <div>
-                    <div class="exercise-name">Press Pecho (Máquina)</div>
-                    <div class="exercise-detail">2 series x 5 reps</div>
+                <div class="meal-item">
+                    <div class="meal-text"><h3>Press Pecho (Máquina)</h3><p>2 series x 5 reps</p></div>
                 </div>
-            </li>
-            <li>
-                <div>
-                    <div class="exercise-name">Encogimientos Hombros (Mancuerna)</div>
-                    <div class="exercise-detail">3 series x 10-12 reps</div>
+                <div class="meal-item">
+                    <div class="meal-text"><h3>Encogimientos Hombros</h3><p>3 series x 10-12 reps</p></div>
                 </div>
-            </li>
-        </ul>
-    </div>
-
-    <div class="card">
-        <h2>Valoración del Coach</h2>
-        <div class="warning">
-            <strong>Aviso Cuello:</strong> En los encogimientos, baja el peso. No subas los hombros hacia las orejas. Si duele, para.
-        </div>
-        <div class="verdict">
-            <strong>Directo al grano:</strong> Tienes 7 ejercicios hoy. Ve con foco a los Press y Remos. A las 23:30 a la cama para rendir mañana.
+            </div>
         </div>
     </div>
 
+    <!-- VISTA 3: COACH -->
+    <div id="view-coach" class="view">
+        <div class="header">
+            <div class="brand">COACH</div>
+            <h1>Valoración</h1>
+            <p>Análisis del día</p>
+        </div>
+        <div class="container">
+            <div class="meal-list" style="padding: 20px;">
+                <p style="color:var(--text-sec); font-size:15px; line-height:1.5; margin-bottom:15px;">
+                    <strong style="color:var(--orange);">Aviso Cuello:</strong> En los encogimientos, baja el peso. No subas los hombros hacia las orejas. Si duele, para de hacerlos en el acto.
+                </p>
+                <p style="color:var(--text-sec); font-size:15px; line-height:1.5;">
+                    <strong style="color:var(--green);">Directo al grano:</strong> Tienes 7 ejercicios hoy. Ve con foco a los Press y Remos. Controla la bajada (fase excéntrica). A las 23:30 a la cama.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA 4: AVANCE -->
+    <div id="view-avance" class="view">
+        <div class="header">
+            <div class="brand">AVANCE</div>
+            <h1>Progreso</h1>
+            <p>Historial y Datos</p>
+        </div>
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Peso Actual</div>
+                    <div class="stat-value">95 kg</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Altura</div>
+                    <div class="stat-value">1.93 m</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN FLOTANTE (LIQUID GLASS) -->
+    <div class="tab-bar">
+        <a href="#" class="tab-item active" onclick="switchTab(event, 'comida')">
+            <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+            <span>Comida</span>
+        </a>
+        <a href="#" class="tab-item" onclick="switchTab(event, 'entreno')">
+            <svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14 4.14 5.57 2 7.71 3.43 9.14 2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22 14.86 20.57 16.29 22 18.43 19.86 19.86 21.29 21.29 19.86 19.86 18.43 22 16.29z"/></svg>
+            <span>Entreno</span>
+        </a>
+        <a href="#" class="tab-item" onclick="switchTab(event, 'coach')">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            <span>Coach</span>
+        </a>
+        <a href="#" class="tab-item" onclick="switchTab(event, 'avance')">
+            <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+            <span>Avance</span>
+        </a>
+    </div>
+
+    <script>
+        function switchTab(event, tabName) {
+            event.preventDefault();
+            document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+            document.querySelectorAll('.tab-item').forEach(tab => tab.classList.remove('active'));
+            document.getElementById('view-' + tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
 </body>
 </html>
